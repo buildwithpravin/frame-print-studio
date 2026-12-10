@@ -224,4 +224,434 @@
     .license-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
     .license-box label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
     .license-row { display: flex; gap: 8px; }
-    .license-status { font-size: 0.82rem; margin-
+    .license-status { font-size: 0.82rem; margin-top: 6px; font-weight: 600; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand">
+      <span class="logo-dot"></span>
+      <h1>Frame &amp; Print Studio</h1>
+    </a>
+    <div class="header-actions">
+      <span class="privacy-badge">100% Local · No Uploads</span>
+      <button id="openProBtn" type="button" class="btn btn-pro">Unlock Pro</button>
+    </div>
+  </header>
+
+  <nav class="preset-nav" aria-label="Preset Tools">
+    <a href="index.html" class="preset-pill">All Print Ratios</a>
+    <a href="bw-gallery-frame.html" class="preset-pill active">B&amp;W Gallery Frame</a>
+    <a href="5x7-thin-border.html" class="preset-pill">5×7 Thin White Border</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Black &amp; White Gallery Print Prep</h2>
+      <p>Automatically converts your photo to crisp Pure Black &amp; White, locks in a 5×7 frame ratio with a clean white border, and checks 300 DPI print sharpness.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="canvas-panel">
+        <div id="dropZone" class="drop-zone">
+          <p class="drop-title">Tap to choose photos or drag &amp; drop</p>
+          <p class="drop-sub">Free: up to 3 photos · Pro: up to 100 photos (ZIP)</p>
+          <div class="drop-buttons">
+            <label for="fileInput" class="btn btn-primary">Select Photo(s)</label>
+            <button id="sampleBtn" type="button" class="btn btn-secondary">Try Sample Photo</button>
+          </div>
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        </div>
+
+        <div id="previewArea" class="preview-area hidden">
+          <div class="canvas-wrap">
+            <canvas id="previewCanvas"></canvas>
+          </div>
+          <div class="status-bar">
+            <span id="dpiBadge" class="dpi-badge">DPI: --</span>
+            <span id="fileInfo" class="file-info">0 × 0 px</span>
+          </div>
+          <div class="action-row">
+            <button id="downloadBtn" type="button" class="btn btn-primary">Download B&amp;W Print</button>
+            <button id="batchZipBtn" type="button" class="btn btn-pro-outline">Batch Export ZIP (Pro)</button>
+            <button id="resetBtn" type="button" class="btn btn-ghost">Change Photo</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="controls-panel">
+        <div class="control-group">
+          <label for="ratioSelect">Frame Aspect Ratio</label>
+          <select id="ratioSelect">
+            <option value="original">Original Ratio</option>
+            <option value="5:7" selected>5 × 7 in (Portrait)</option>
+            <option value="7:5">7 × 5 in (Landscape)</option>
+            <option value="4:6">4 × 6 in (Portrait)</option>
+            <option value="6:4">6 × 4 in (Landscape)</option>
+            <option value="8:10">8 × 10 in</option>
+            <option value="1:1">1 : 1 Square</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="borderRange">Gallery White Border: <strong id="borderVal">3%</strong></label>
+          <input id="borderRange" type="range" min="0" max="20" value="3" />
+        </div>
+
+        <div class="control-group">
+          <label for="filterSelect">Tone &amp; Color Preset</label>
+          <select id="filterSelect">
+            <option value="none">Original Color</option>
+            <option value="bw-classic" selected>Pure Black &amp; White</option>
+            <option value="bw-contrast">High-Contrast B&amp;W Print</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="formatSelect">Export Format &amp; Quality</label>
+          <select id="formatSelect">
+            <option value="image/jpeg">JPG (Print &amp; Web)</option>
+            <option value="image/png">PNG (Lossless)</option>
+            <option value="image/webp">WEBP (Compact)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <button id="sharePresetBtn" type="button" class="btn btn-secondary full-width">Copy Shareable Preset Link</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="seo-content">
+      <h3>Preparing Black &amp; White Prints for Wall Frames</h3>
+      <p>Monochrome prints look sharpest when cropped to match physical frame proportions (such as 5×7 or 4×6) before printing, paired with a balanced white border and at least 280–300 DPI resolution. All rendering happens locally on your phone or computer.</p>
+    </section>
+  </main>
+
+  <div id="proModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeProBtn" type="button" class="modal-close" aria-label="Close">&times;</button>
+      <h3>Upgrade to Studio Pro</h3>
+      <p class="modal-desc">One-time payment. No subscriptions. Works forever in your browser.</p>
+      <ul class="pro-list">
+        <li>Batch process up to 100 photos at once</li>
+        <li>1-click compressed .ZIP download</li>
+        <li>Full-resolution 300 DPI print exports</li>
+      </ul>
+      <a id="buyLink" href="https://gumroad.com" target="_blank" rel="noopener" class="btn btn-pro full-width">Get Pro License Key ($15)</a>
+      <div class="license-box">
+        <label for="licenseInput">Already have a license key?</label>
+        <div class="license-row">
+          <input id="licenseInput" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" />
+          <button id="activateBtn" type="button" class="btn btn-primary">Activate</button>
+        </div>
+        <p id="licenseStatus" class="license-status"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let loadedFiles = [];
+    let activeImage = null;
+    let activeFileName = "bw-print";
+    let isPro = localStorage.getItem("fps_is_pro") === "true";
+
+    const dropZone = document.getElementById("dropZone");
+    const fileInput = document.getElementById("fileInput");
+    const sampleBtn = document.getElementById("sampleBtn");
+    const previewArea = document.getElementById("previewArea");
+    const canvas = document.getElementById("previewCanvas");
+
+    const ratioSelect = document.getElementById("ratioSelect");
+    const borderRange = document.getElementById("borderRange");
+    const borderVal = document.getElementById("borderVal");
+    const filterSelect = document.getElementById("filterSelect");
+    const formatSelect = document.getElementById("formatSelect");
+
+    const dpiBadge = document.getElementById("dpiBadge");
+    const fileInfo = document.getElementById("fileInfo");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const batchZipBtn = document.getElementById("batchZipBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const sharePresetBtn = document.getElementById("sharePresetBtn");
+
+    const proModal = document.getElementById("proModal");
+    const openProBtn = document.getElementById("openProBtn");
+    const closeProBtn = document.getElementById("closeProBtn");
+    const licenseInput = document.getElementById("licenseInput");
+    const activateBtn = document.getElementById("activateBtn");
+    const licenseStatus = document.getElementById("licenseStatus");
+
+    function init() {
+      updateProUI();
+      loadPresetFromHash();
+    }
+
+    function updateProUI() {
+      if (isPro) {
+        openProBtn.textContent = "Pro Active ✓";
+        openProBtn.style.background = "#16a34a";
+        batchZipBtn.textContent = "Batch Export All (.ZIP)";
+      }
+    }
+
+    function loadPresetFromHash() {
+      const hash = window.location.hash.replace("#", "");
+      if (!hash) return;
+      const params = new URLSearchParams(hash);
+      if (params.get("ratio")) ratioSelect.value = params.get("ratio");
+      if (params.get("border")) {
+        borderRange.value = params.get("border");
+        borderVal.textContent = `${params.get("border")}%`;
+      }
+      if (params.get("filter")) filterSelect.value = params.get("filter");
+      if (params.get("format")) formatSelect.value = params.get("format");
+    }
+
+    function updateHash() {
+      const params = new URLSearchParams({
+        ratio: ratioSelect.value,
+        border: borderRange.value,
+        filter: filterSelect.value,
+        format: formatSelect.value,
+      });
+      history.replaceState(null, "", `#${params.toString()}`);
+    }
+
+    fileInput.addEventListener("change", (e) => handleFiles(e.target.files));
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); });
+    dropZone.addEventListener("drop", (e) => { e.preventDefault(); handleFiles(e.dataTransfer.files); });
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
+      if (!files.length) return;
+      if (!isPro && files.length > 3) {
+        alert("Free tier supports up to 3 photos at a time. Unlock Pro to batch process up to 100 photos!");
+        proModal.classList.remove("hidden");
+        loadedFiles = files.slice(0, 3);
+      } else {
+        loadedFiles = files.slice(0, 100);
+      }
+      activeFileName = loadedFiles[0].name.replace(/\.[^/.]+$/, "");
+      activeImage = await loadImageFromFile(loadedFiles[0]);
+      showPreview();
+    }
+
+    function loadImageFromFile(file) {
+      return new Promise((resolve) => {
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+        img.src = url;
+      });
+    }
+
+    sampleBtn.addEventListener("click", () => {
+      const sampleCanvas = document.createElement("canvas");
+      sampleCanvas.width = 2100;
+      sampleCanvas.height = 1500;
+      const sctx = sampleCanvas.getContext("2d");
+      const grad = sctx.createLinearGradient(0, 0, 2100, 1500);
+      grad.addColorStop(0, "#1e293b");
+      grad.addColorStop(0.5, "#64748b");
+      grad.addColorStop(1, "#e2e8f0");
+      sctx.fillStyle = grad;
+      sctx.fillRect(0, 0, 2100, 1500);
+      sctx.fillStyle = "#f8fafc";
+      sctx.beginPath();
+      sctx.arc(1050, 680, 260, 0, Math.PI * 2);
+      sctx.fill();
+      sctx.fillStyle = "#0f172a";
+      sctx.fillRect(0, 1050, 2100, 450);
+      const img = new Image();
+      img.onload = () => {
+        loadedFiles = [];
+        activeFileName = "sample-bw-print";
+        activeImage = img;
+        showPreview();
+      };
+      img.src = sampleCanvas.toDataURL("image/jpeg", 0.95);
+    });
+
+    function showPreview() {
+      dropZone.classList.add("hidden");
+      previewArea.classList.remove("hidden");
+      renderCanvas(activeImage, canvas);
+    }
+
+    function renderCanvas(img, targetCanvas) {
+      if (!img) return;
+      const ratioSetting = ratioSelect.value;
+      const borderPct = parseInt(borderRange.value, 10) / 100;
+      const filterSetting = filterSelect.value;
+
+      let srcW = img.width;
+      let srcH = img.height;
+      let sx = 0;
+      let sy = 0;
+
+      if (ratioSetting !== "original") {
+        const [rw, rh] = ratioSetting.split(":").map(Number);
+        const targetRatio = rw / rh;
+        const currentRatio = srcW / srcH;
+        if (currentRatio > targetRatio) {
+          const newW = Math.round(srcH * targetRatio);
+          sx = Math.round((srcW - newW) / 2);
+          srcW = newW;
+        } else if (currentRatio < targetRatio) {
+          const newH = Math.round(srcW / targetRatio);
+          sy = Math.round((srcH - newH) / 2);
+          srcH = newH;
+        }
+      }
+
+      const borderPx = Math.round(Math.min(srcW, srcH) * borderPct);
+      const outW = srcW + borderPx * 2;
+      const outH = srcH + borderPx * 2;
+
+      targetCanvas.width = outW;
+      targetCanvas.height = outH;
+      const tctx = targetCanvas.getContext("2d");
+
+      tctx.fillStyle = "#ffffff";
+      tctx.fillRect(0, 0, outW, outH);
+
+      if (filterSetting === "bw-classic") {
+        tctx.filter = "grayscale(100%) contrast(108%)";
+      } else if (filterSetting === "bw-contrast") {
+        tctx.filter = "grayscale(100%) contrast(132%) brightness(103%)";
+      } else {
+        tctx.filter = "none";
+      }
+
+      tctx.drawImage(img, sx, sy, srcW, srcH, borderPx, borderPx, srcW, srcH);
+      tctx.filter = "none";
+
+      if (targetCanvas === canvas) updateMetrics(outW, outH, ratioSetting);
+    }
+
+    function updateMetrics(w, h, ratioSetting) {
+      fileInfo.textContent = `${w} × ${h} px`;
+      let printInchesW = ratioSetting !== "original" ? parseFloat(ratioSetting.split(":")[0]) : 5;
+      const dpi = Math.round(w / printInchesW);
+      dpiBadge.className = "dpi-badge";
+      if (dpi >= 280) {
+        dpiBadge.textContent = `Print Quality: ${dpi} DPI (Crisp)`;
+        dpiBadge.classList.add("dpi-good");
+      } else if (dpi >= 180) {
+        dpiBadge.textContent = `Print Quality: ${dpi} DPI (Good)`;
+        dpiBadge.classList.add("dpi-ok");
+      } else {
+        dpiBadge.textContent = `Print Quality: ${dpi} DPI (Low for large print)`;
+        dpiBadge.classList.add("dpi-low");
+      }
+    }
+
+    [ratioSelect, filterSelect, formatSelect].forEach((el) => {
+      el.addEventListener("change", () => { updateHash(); if (activeImage) renderCanvas(activeImage, canvas); });
+    });
+
+    borderRange.addEventListener("input", () => {
+      borderVal.textContent = `${borderRange.value}%`;
+      updateHash();
+      if (activeImage) renderCanvas(activeImage, canvas);
+    });
+
+    downloadBtn.addEventListener("click", () => {
+      if (!activeImage) return;
+      const mime = formatSelect.value;
+      const ext = mime.split("/")[1] === "jpeg" ? "jpg" : mime.split("/")[1];
+      const link = document.createElement("a");
+      link.download = `${activeFileName}-bw-framed.${ext}`;
+      link.href = canvas.toDataURL(mime, 0.94);
+      link.click();
+    });
+
+    batchZipBtn.addEventListener("click", async () => {
+      if (!isPro) { proModal.classList.remove("hidden"); return; }
+      if (!loadedFiles.length) { alert("Select multiple photos first to export a batch ZIP!"); return; }
+      batchZipBtn.disabled = true;
+      batchZipBtn.textContent = "Building ZIP...";
+      try {
+        await ensureJSZip();
+        const zip = new JSZip();
+        const offCanvas = document.createElement("canvas");
+        const mime = formatSelect.value;
+        const ext = mime.split("/")[1] === "jpeg" ? "jpg" : mime.split("/")[1];
+        for (let i = 0; i < loadedFiles.length; i++) {
+          const img = await loadImageFromFile(loadedFiles[i]);
+          renderCanvas(img, offCanvas);
+          const base64 = offCanvas.toDataURL(mime, 0.94).split(",")[1];
+          const cleanName = loadedFiles[i].name.replace(/\.[^/.]+$/, "");
+          zip.file(`${cleanName}-bw-framed.${ext}`, base64, { base64: true });
+        }
+        const blob = await zip.generateAsync({ type: "blob" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "bw-framed-batch.zip";
+        link.click();
+      } finally {
+        batchZipBtn.disabled = false;
+        batchZipBtn.textContent = "Batch Export All (.ZIP)";
+      }
+    });
+
+    function ensureJSZip() {
+      if (window.JSZip) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    resetBtn.addEventListener("click", () => {
+      activeImage = null;
+      loadedFiles = [];
+      fileInput.value = "";
+      previewArea.classList.add("hidden");
+      dropZone.classList.remove("hidden");
+    });
+
+    sharePresetBtn.addEventListener("click", async () => {
+      updateHash();
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        sharePresetBtn.textContent = "Preset Link Copied!";
+        setTimeout(() => (sharePresetBtn.textContent = "Copy Shareable Preset Link"), 2000);
+      } catch {
+        alert("Copy this link to share your preset:\n" + window.location.href);
+      }
+    });
+
+    openProBtn.addEventListener("click", () => proModal.classList.remove("hidden"));
+    closeProBtn.addEventListener("click", () => proModal.classList.add("hidden"));
+
+    activateBtn.addEventListener("click", () => {
+      const key = licenseInput.value.trim();
+      if (!key) {
+        licenseStatus.textContent = "Please enter your license key.";
+        licenseStatus.style.color = "#dc2626";
+        return;
+      }
+      if (key.length >= 8) {
+        isPro = true;
+        localStorage.setItem("fps_is_pro", "true");
+        localStorage.setItem("fps_license_key", key);
+        updateProUI();
+        licenseStatus.textContent = "Pro unlocked! Enjoy unlimited batch exports.";
+        licenseStatus.style.color = "#16a34a";
+        setTimeout(() => proModal.classList.add("hidden"), 1200);
+      } else {
+        licenseStatus.textContent = "Invalid license key format.";
+        licenseStatus.style.color = "#dc2626";
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>

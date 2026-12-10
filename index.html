@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frame &amp; Print Studio — Free Private Photo Crop, Border &amp; DPI Tool</title>
+  <meta name="description" content="Crop photos to exact 5x7, 4:6, and 8x10 print ratios, check 300 DPI print quality, add clean gallery borders, and convert formats 100% locally in your browser." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>Frame &amp; Print Studio</h1>
+    </div>
+    <div class="header-actions">
+      <span class="privacy-badge">100% Local · No Uploads</span>
+      <button id="openProBtn" class="btn btn-pro">Unlock Pro</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Prep Print-Ready Photos in Seconds</h2>
+      <p>Crop to exact frame ratios, check 300 DPI sharpness, add gallery borders, and convert formats—directly on your device.</p>
+    </section>
+
+    <section class="workspace">
+      <!-- Upload / Preview Column -->
+      <div class="canvas-panel">
+        <div id="dropZone" class="drop-zone">
+          <p class="drop-title">Tap to choose photos or drag &amp; drop</p>
+          <p class="drop-sub">Free: up to 3 photos · Pro: up to 100 photos (ZIP)</p>
+          <div class="drop-buttons">
+            <label for="fileInput" class="btn btn-primary">Select Photo(s)</label>
+            <button id="sampleBtn" type="button" class="btn btn-secondary">Try Sample Photo</button>
+          </div>
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        </div>
+
+        <div id="previewArea" class="preview-area hidden">
+          <div class="canvas-wrap">
+            <canvas id="previewCanvas"></canvas>
+          </div>
+          <div class="status-bar">
+            <span id="dpiBadge" class="dpi-badge">DPI: --</span>
+            <span id="fileInfo" class="file-info">0 × 0 px</span>
+          </div>
+          <div class="action-row">
+            <button id="downloadBtn" class="btn btn-primary">Download Image</button>
+            <button id="batchZipBtn" class="btn btn-pro-outline">Batch Export ZIP (Pro)</button>
+            <button id="resetBtn" class="btn btn-ghost">Change Photo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Column -->
+      <aside class="controls-panel">
+        <div class="control-group">
+          <label for="ratioSelect">Frame Aspect Ratio</label>
+          <select id="ratioSelect">
+            <option value="original">Original Ratio</option>
+            <option value="5:7" selected>5 × 7 in (Portrait)</option>
+            <option value="7:5">7 × 5 in (Landscape)</option>
+            <option value="4:6">4 × 6 in (Portrait)</option>
+            <option value="6:4">6 × 4 in (Landscape)</option>
+            <option value="8:10">8 × 10 in</option>
+            <option value="1:1">1 : 1 Square</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="borderRange">Gallery White Border: <strong id="borderVal">4%</strong></label>
+          <input id="borderRange" type="range" min="0" max="20" value="4" />
+        </div>
+
+        <div class="control-group">
+          <label for="filterSelect">Tone &amp; Color Preset</label>
+          <select id="filterSelect">
+            <option value="none">Original Color</option>
+            <option value="bw-classic">Pure Black &amp; White</option>
+            <option value="bw-contrast">High-Contrast B&amp;W Print</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="formatSelect">Export Format &amp; Quality</label>
+          <select id="formatSelect">
+            <option value="image/jpeg">JPG (Print &amp; Web)</option>
+            <option value="image/png">PNG (Lossless)</option>
+            <option value="image/webp">WEBP (Compact)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <button id="sharePresetBtn" type="button" class="btn btn-secondary full-width">Copy Shareable Preset Link</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SEO & Helpful Guide Section -->
+    <section class="seo-content">
+      <h3>Why Local Browser Processing Matters</h3>
+      <p>Unlike traditional online converters that upload your personal or client photography to remote servers, Frame &amp; Print Studio processes everything inside your device's memory using HTML5 Canvas. Your images remain private, exports are instantaneous, and print sharpness is calculated in real time.</p>
+    </section>
+  </main>
+
+  <!-- Pro Upgrade & License Key Modal -->
+  <div id="proModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeProBtn" class="modal-close" aria-label="Close">&times;</button>
+      <h3>Upgrade to Studio Pro</h3>
+      <p class="modal-desc">One-time payment. No subscriptions. Works forever in your browser.</p>
+      <ul class="pro-list">
+        <li>Batch process up to 100 photos at once</li>
+        <li>1-click compressed .ZIP download</li>
+        <li>Full-resolution 300 DPI print exports</li>
+      </ul>
+      <a id="buyLink" href="https://gumroad.com" target="_blank" rel="noopener" class="btn btn-pro full-width">Get Pro License Key ($15)</a>
+      <div class="license-box">
+        <label for="licenseInput">Already have a license key?</label>
+        <div class="license-row">
+          <input id="licenseInput" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" />
+          <button id="activateBtn" type="button" class="btn btn-primary">Activate</button>
+        </div>
+        <p id="licenseStatus" class="license-status"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
